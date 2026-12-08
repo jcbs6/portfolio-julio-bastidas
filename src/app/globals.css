@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fafafa; --fg: #111111; --muted: #5b6270; --line: #e4e6eb;
+  --surface: #f0f2f7; --accent: #1e3a8a; --onaccent: #ffffff;
+}
+:root[data-theme="dark"] {
+  --bg: #0f1420; --fg: #e8eaf0; --muted: #9aa3b5; --line: #232a3a;
+  --surface: #151b2a; --accent: #8fa9f5; --onaccent: #0f1420;
+}
+@theme inline {
+  --color-bg: var(--bg); --color-fg: var(--fg); --color-muted: var(--muted);
+  --color-line: var(--line); --color-surface: var(--surface); --color-accent: var(--accent); --color-onaccent: var(--onaccent);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+.chip { border: 1px solid var(--line); border-radius: 9999px; transition: transform .2s, border-color .2s, color .2s, box-shadow .2s; }
+.chip:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); box-shadow: 0 0 18px -2px var(--accent); }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.icon-sun{display:none}
+:root[data-theme="dark"] .icon-sun{display:block}
+:root[data-theme="dark"] .icon-moon{display:none}
