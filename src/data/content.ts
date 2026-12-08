@@ -50,7 +50,7 @@ export const skills = [
 ];
 
 export const contact = {
-  emailB64: "anVsaW9iYXN0aWRhczExMDFAZ21haWwuY29t", cv: null as string | null,
+  emailB64: "anVsaW9iYXN0aWRhczExMDFAZ21haWwuY29t", cv: "/cv-julio-bastidas.pdf" as string | null,
   linkedin: "https://www.linkedin.com/in/julio-bastidas-2b0932330", github: "https://github.com/jcbs6",
 };
 
