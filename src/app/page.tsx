@@ -1,5 +1,7 @@
-import { projects, experience, skills, contact, photo, type Project } from "@/data/content";
+import { projects, experience, skills, contact, photo, details, type Project } from "@/data/content";
 import { ThemeToggle, ContactEmail, HeroIntro, Nav, Reveal, Hover, Progress, Carousel } from "@/components/client";
+import { ProjectCard, Typewriter } from "@/components/fx";
+import { TechMarquee } from "@/components/marquee";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 
 const link = "underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent";
@@ -52,9 +54,9 @@ export default function Home() {
         <section id="inicio" className="mx-auto grid max-w-[1100px] items-center gap-14 px-6 py-20 md:grid-cols-[1.35fr_1fr] md:py-32">
           <div>
             <HeroIntro>{[
-              <p key="a" className="text-lg text-muted">Ingeniero Informático</p>,
-              <h1 key="b" className="mt-3 text-6xl font-semibold leading-[0.95] tracking-[-0.04em] md:text-8xl">Julio<br />Bastidas</h1>,
-              <p key="c" className="mt-8 max-w-xl text-xl leading-relaxed">Me adapto a cualquier sistema y tecnología. Hasta ahora he construido sobre todo aplicaciones web y móviles, de principio a fin, y quiero seguir aprendiendo en proyectos reales.</p>,
+              <p key="a" className="font-mono text-base"><span className="text-muted">julio@portfolio:~$</span> <span className="text-accent"><Typewriter text="whoami" delay={400} speed={80} cursor="typing" /></span></p>,
+              <h1 key="b" className="mt-4 whitespace-pre-line text-6xl font-semibold leading-[0.95] tracking-[-0.04em] md:text-8xl"><Typewriter text={"Julio\nBastidas"} delay={1250} speed={70} /></h1>,
+              <p key="c" className="mt-8 max-w-xl text-xl leading-relaxed"><span className="mb-2 block text-lg text-muted">Ingeniero Informático</span>Me adapto a cualquier sistema y tecnología. Hasta ahora he construido sobre todo aplicaciones web y móviles, de principio a fin, y quiero seguir aprendiendo en proyectos reales.</p>,
               <div key="d" className="mt-10 flex flex-wrap items-center gap-3">
                 <a href="#proyectos" className="rounded-full bg-accent px-6 py-2.5 font-medium text-onaccent transition-opacity hover:opacity-90">Ver proyectos</a>
                 <a href="#contacto" className="rounded-full border border-line px-6 py-2.5 font-medium transition-colors hover:border-accent hover:text-accent">Contactar</a>
@@ -81,9 +83,9 @@ export default function Home() {
         </Section>
 
         <Section id="proyectos" title="Proyectos">
-          <div className="space-y-20">
+          <div className="space-y-8">
             {projects.map((p) => (
-              <article key={p.name} className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+              <Reveal key={p.name}><ProjectCard details={details[p.name]}><div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
                 <Reveal className="md:order-2"><Cover p={p} /></Reveal>
                 <div>
                   <h3 className="text-xl font-bold">{p.name}</h3>
@@ -98,7 +100,7 @@ export default function Home() {
                     </p>
                   )}
                 </div>
-              </article>
+              </div></ProjectCard></Reveal>
             ))}
           </div>
         </Section>
@@ -114,7 +116,8 @@ export default function Home() {
         </Section>
 
         <Section id="tecnologias" title="Tecnologías">
-          <div className="space-y-8">
+          <TechMarquee />
+          <div className="mt-12 space-y-8">
             {skills.map((s) => (
               <div key={s.group}>
                 <h3 className="mb-3 font-bold">{s.group}</h3>

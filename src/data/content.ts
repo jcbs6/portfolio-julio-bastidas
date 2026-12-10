@@ -55,3 +55,11 @@ export const contact = {
 };
 
 export const photo = "/julio.jpg";
+
+export const details: Record<string, { role: string; points: string[] }> = {
+  "Trópico Restobar": { role: "Diseño de la interfaz, desarrollo y despliegue en producción, todo en solitario.", points: ["Disponible en español, inglés y francés.", "Carta, galería de platos y botón de reserva.", "Sección de opiniones con la valoración del local."] },
+  "Sede Electrónica ECUV": { role: "Desarrollo del backend y del frontend, bases de datos y mantenimiento de servidores en el CTAA. Fue también mi trabajo de fin de grado.", points: ["Registro de usuarios según su tipo de usuario.", "Inicio de sesión con NIF y recuperación de contraseña por correo.", "Gestión de trámites: validación de documentación y consulta de estados en un flujo digital."] },
+  "Apex": { role: "Diseño y desarrollo de la app, de la base de datos con Row Level Security y de las funciones de servidor.", points: ["Índice de recuperación a partir de HRV, pulso en reposo y sueño frente a tu media de 30 días.", "Bloques de entreno de 4 semanas generados por IA.", "El coach llama a Claude desde una Edge Function, así que la clave de la API nunca llega al móvil.", "Notificaciones push con Web Push implementado sin dependencias.", "Despliegue automático: Vercel para la app y GitHub Actions para Supabase."] },
+  "Real Neverazo Manager": { role: "Diseño y desarrollo de la aplicación: base de datos, autenticación y pantallas.", points: ["Plantilla, partidos y calendario de la temporada 2026-2027.", "Convocatorias con confirmación de asistencia de cada jugador.", "Estadísticas del equipo y de cada partido: resultados, goles y últimos partidos.", "Resultados del grupo de la liga y perfil de administrador."] },
+  "Sistema de gestión de repuestos": { role: "Desarrollo de la aplicación a medida para el taller.", points: ["Recuento inicial, entradas, consumos, ajustes y devoluciones.", "Localización física por rack, nivel y balda.", "Trazabilidad del repuesto montado en cada equipo, con n.º de serie y modelo.", "Petición semanal y hoja de stock en los formatos que ya usa el taller.", "Alcance logístico: no se integra con equipos médicos ni modifica su software."] },
+};
