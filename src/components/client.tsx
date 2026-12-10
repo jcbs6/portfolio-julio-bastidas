@@ -50,18 +50,6 @@ export function ContactEmail({ data, labels }: { data: string; labels: { show: s
   );
 }
 
-export function CopyEmail({ email }: { email: string }) {
-  const [done, setDone] = useState(false);
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(email); setDone(true); setTimeout(() => setDone(false), 2000); } catch {}
-  };
-  return (
-    <button onClick={copy} className="rounded-md border border-line px-3 py-1.5 text-sm transition-colors hover:border-accent hover:text-accent" aria-live="polite">
-      {done ? labels.copied : labels.copy}
-    </button>
-  );
-}
-
 export function HeroIntro({ children }: { children: React.ReactNode[] }) {
   return (
     <MotionConfig reducedMotion="user">
