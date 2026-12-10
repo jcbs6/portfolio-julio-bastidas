@@ -5,6 +5,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio-julio-bastidas.vercel.app"),
   title: "Julio Bastidas | Ingeniero Informático",
   description:
     "Portfolio de Julio Bastidas, Ingeniero Informático: proyectos de software, experiencia y tecnologías.",
