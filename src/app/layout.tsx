@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   title: "Julio Bastidas | Ingeniero Informático",
   description:
     "Portfolio de Julio Bastidas, Ingeniero Informático: proyectos de software, experiencia y tecnologías.",
+  openGraph: { title: "Julio Bastidas | Ingeniero Informático", description: "Portfolio de Julio Bastidas, Ingeniero Informático: proyectos de software, experiencia y tecnologías.", type: "website", locale: "es_ES" },
+  twitter: { card: "summary_large_image" },
 };
 
 const themeScript = `try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}`;
