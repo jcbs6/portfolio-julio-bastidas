@@ -3,11 +3,29 @@ import { useEffect, useRef, useState } from "react";
 import { SunIcon, MoonIcon } from "./icons";
 import { MotionConfig, motion, useScroll, useSpring } from "motion/react";
 
-export function ThemeToggle({ label }: { label: string }) {
-  const toggle = () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+type VT = Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
+export function switchTheme(origin: { x: number; y: number }) {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  const apply = () => {
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem("theme", next); } catch {}
+  };
+  const doc = document as VT;
+  if (!doc.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) { apply(); return; }
+  const { x, y } = origin;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  doc.startViewTransition(apply).ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+      { duration: 650, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" },
+    );
+  });
+}
+
+export function ThemeToggle({ label }: { label: string }) {
+  const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    switchTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
   };
   return (
     <button onClick={toggle} className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-all hover:rotate-12 hover:border-accent hover:text-accent active:scale-90" aria-label={label}>

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from "motion/react";
 
 export function Typewriter({ text, delay = 0, speed = 60, cursor = "always" }: { text: string; delay?: number; speed?: number; cursor?: "always" | "typing" | "none" }) {
   const [n, setN] = useState(0);
@@ -56,5 +56,43 @@ export function ProjectCard({ details, labels, children }: { details?: Details; 
         )}
       </article>
     </MotionConfig>
+  );
+}
+
+export function TiltPhoto({ src, alt }: { src: string; alt: string }) {
+  const x = useMotionValue(0.5);
+  const y = useMotionValue(0.5);
+  const glow = useMotionValue(0);
+  const spring = { stiffness: 150, damping: 18 };
+  const sx = useSpring(x, spring);
+  const sy = useSpring(y, spring);
+  const sGlow = useSpring(glow, { stiffness: 120, damping: 20 });
+  const rotateY = useTransform(sx, [0, 1], [-10, 10]);
+  const rotateX = useTransform(sy, [0, 1], [10, -10]);
+  const gx = useTransform(sx, [0, 1], [0, 100]);
+  const gy = useTransform(sy, [0, 1], [0, 100]);
+  const glare = useMotionTemplate`radial-gradient(circle at ${gx}% ${gy}%, rgba(255,255,255,0.28), transparent 55%)`;
+  const enabled = () => !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return (
+    <div
+      className="relative mx-auto w-full max-w-xs md:max-w-sm"
+      style={{ perspective: 1000 }}
+      onPointerMove={(e) => {
+        if (e.pointerType !== "mouse" || !enabled()) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        x.set((e.clientX - r.left) / r.width);
+        y.set((e.clientY - r.top) / r.height);
+        glow.set(1);
+      }}
+      onPointerLeave={() => { x.set(0.5); y.set(0.5); glow.set(0); }}
+    >
+      <motion.div style={{ rotateX, rotateY }} className="relative">
+        <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl border-2 border-accent" aria-hidden="true" />
+        <div className="relative overflow-hidden rounded-3xl">
+          <img src={src} alt={alt} width={600} height={640} className="aspect-[15/16] w-full object-cover object-top" />
+          <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: glare, opacity: sGlow }} />
+        </div>
+      </motion.div>
+    </div>
   );
 }

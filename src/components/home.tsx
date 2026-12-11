@@ -2,6 +2,7 @@ import Link from "next/link";
 import { projects, experience, skills, contact, photo, details, type Project } from "@/data/content";
 import { ui, enExperience, enProject, type Lang } from "@/data/i18n";
 import { ThemeToggle, ContactEmail, HeroIntro, Nav, Reveal, Progress, Carousel, LangAttr } from "@/components/client";
+import { CommandPalette } from "@/components/palette";
 import { ProjectCard, Typewriter } from "@/components/fx";
 import { TechMarquee } from "@/components/marquee";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
@@ -53,6 +54,7 @@ export function Home({ lang }: { lang: Lang }) {
           <a href="#inicio" className="font-semibold">Julio Bastidas</a>
           <Nav items={nav} />
           <div className="flex items-center gap-2">
+            <CommandPalette labels={t.palette} nav={nav} email={contact.emailB64} cv={contact.cv} github={contact.github} linkedin={contact.linkedin} otherPath={t.otherPath} />
             <Link href={t.otherPath} hrefLang={t.other.toLowerCase()} lang={t.other.toLowerCase()} aria-label={t.otherLabel} className="chip grid h-9 place-items-center px-3 text-sm font-medium">{t.other}</Link>
             <ThemeToggle label={t.themeLabel} />
           </div>

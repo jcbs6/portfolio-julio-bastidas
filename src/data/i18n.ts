@@ -14,6 +14,7 @@ const es = {
   contactIntro: "Estoy disponible para incorporarme a un equipo tecnológico. Escríbeme.",
   email: { show: "Mostrar correo", copy: "Copiar correo", copied: "Correo copiado" },
   skillGroups: {} as Record<string, string>,
+  palette: { open: "Abrir comandos", hint: "↑ ↓ para moverte, Enter para elegir, Esc para cerrar", placeholder: "Escribe un comando o busca una sección", empty: "Sin resultados", go: "Ir a", actions: "Acciones", top: "Inicio", theme: "Cambiar tema claro u oscuro", lang: "Cambiar idioma a inglés", copyEmail: "Copiar correo", copied: "Correo copiado", cv: "Descargar CV", github: "Abrir GitHub", linkedin: "Abrir LinkedIn" },
   footer: "Julio Bastidas, 2026",
 };
 export type UI = typeof es;
@@ -32,6 +33,7 @@ const en: UI = {
   contactIntro: "I am available to join a technology team. Write to me.",
   email: { show: "Show email", copy: "Copy email", copied: "Email copied" },
   skillGroups: { "Bases de datos y herramientas": "Databases and tools" },
+  palette: { open: "Open commands", hint: "↑ ↓ to move, Enter to select, Esc to close", placeholder: "Type a command or search a section", empty: "No results", go: "Go to", actions: "Actions", top: "Top", theme: "Switch light or dark theme", lang: "Switch language to Spanish", copyEmail: "Copy email", copied: "Email copied", cv: "Download CV", github: "Open GitHub", linkedin: "Open LinkedIn" },
   footer: "Julio Bastidas, 2026",
 };
 export const ui: Record<Lang, UI> = { es, en };
