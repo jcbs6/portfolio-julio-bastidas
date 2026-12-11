@@ -3,7 +3,7 @@ import { projects, experience, skills, contact, photo, details, type Project } f
 import { ui, enExperience, enProject, type Lang } from "@/data/i18n";
 import { ThemeToggle, ContactEmail, HeroIntro, Nav, Reveal, Progress, Carousel, LangAttr } from "@/components/client";
 import { CommandPalette } from "@/components/palette";
-import { ProjectCard, Typewriter } from "@/components/fx";
+import { ProjectCard, TiltPhoto, Typewriter } from "@/components/fx";
 import { TechMarquee } from "@/components/marquee";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 
@@ -80,10 +80,7 @@ export function Home({ lang }: { lang: Lang }) {
               </div>,
             ]}</HeroIntro>
           </div>
-          <div className="relative mx-auto w-full max-w-xs md:max-w-sm">
-            <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl border-2 border-accent" aria-hidden="true" />
-            <img src={photo} alt={t.photoAlt} width={600} height={640} className="relative aspect-[15/16] w-full rounded-3xl object-cover object-top" />
-          </div>
+          <TiltPhoto src={photo} alt={t.photoAlt} />
         </section>
 
         <Section id="sobre-mi" title={t.titles.about} alt>
